@@ -45,6 +45,32 @@ Prizes are paid in USD through Revolut after the contest ends, at that day's exc
 - Uploads are checked. Copied, fake or weakened data doesn't count, and cheaters are disqualified.
 - In a tie, whoever reached the score first wins.
 
+## For developers
+The engine is open source (GPL-3.0). It is written in Rust: a Monte Carlo tree search guided by a small neural network, plus a classic alpha-beta search. It runs natively and as WebAssembly.
+
+You need [Rust](https://rustup.rs) and Git. From the main folder:
+
+```
+cd engine
+cargo test --release
+cargo build --release
+cd ..
+```
+
+**Run it.** Set `CNN=engine/nets/palisade.qcn` as an environment variable, then start `engine/target/release/qcli mcts 800 32 2.2` (visits per move, batch size, exploration). Set `FPU=0.45` too: it is our strongest tested setting. The engine reads commands from standard input:
+
+```
+go <ms> <pawn0> <pawn1> <walls0> <walls1> <side to move> <horizontal walls> <vertical walls>
+```
+
+From the starting position, `go 600000 4 76 10 10 0 0 0` answers `bestmove e2 ...`. Cells are numbered 0-80 (`row * 9 + column`, a1 = 0). Walls are 64-bit masks (`row * 8 + column` of the bottom-left cell).
+
+**Test an idea.** `tools/engine-match.mjs` (needs Node.js) plays two engines or two settings against each other, from random openings with sides swapped. Any engine that speaks the protocol above can play. The usage is at the top of the file.
+
+**Send an improvement.** Open a pull request with the match result. We only accept playing-strength changes that win in testing: the 95% interval of the result has to be above zero.
+
+The program that generates training data for volunteers will be published after the contest, to make cheating harder.
+
 ## Credits
 The training network is based on [Claustrophobia](https://github.com/Plaaasma/Claustrophobia) by Plaaasma (MIT license). The licenses of all bundled software are inside the zip.
 
