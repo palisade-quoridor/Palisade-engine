@@ -1,6 +1,16 @@
 # Palisade Volunteer
 
-Help train **Palisade**, a free Quoridor engine. Like Leela Chess Zero, it learns from positions computed on many PCs. This small Windows program lets you lend some of your computing power.
+## Want to help build the Stockfish of Quoridor? Come join us!
+
+Chess has Stockfish and Leela Chess Zero: free engines made strong by their communities. **Palisade** aims to become that for Quoridor, and it needs your help.
+
+You don't have to be a programmer or a strong player:
+
+- **Lend computing power.** Run this small Windows program. Your PC plays engine-vs-engine games, and Palisade learns from them.
+- **Test it.** Tell us what works and what doesn't on your PC.
+- **Share ideas.** Know Quoridor well, or know about engines? [Open an issue](../../issues) and tell us.
+
+Every position counts, even from an old laptop.
 
 **[Download the latest version](../../releases/latest)** (beta, 64-bit Windows 10 or 11)
 
