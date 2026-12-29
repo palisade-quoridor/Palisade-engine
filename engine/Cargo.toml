@@ -1,0 +1,21 @@
+[package]
+name = "qengine"
+version = "0.1.0"
+edition = "2021"
+description = "Palisade: Quoridor engine (native and WebAssembly)"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+debug = false
+
+[profile.test]
+opt-level = 3
+
+[dependencies]
+quoridor = { git = "https://github.com/Plaaasma/Claustrophobia", rev = "ae093653e62ad700e201706fa5ed767093d0d68e" }
